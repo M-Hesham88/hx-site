@@ -4,8 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="HX بيحوّل هدايا ومتابعات ولايكات وتعليقات لايف تيك توك لأليرتات وطبقات في OBS وTikTok LIVE Studio — بالعربي، وخفيف على جهازك.">
-<meta property="og:title" content="HX — كل هدية في لايفك تستاهل لحظة">
-<meta property="og:description" content="أليرتات وطبقات لايف تيك توك في OBS وTikTok LIVE Studio — بالعربي، 24 ميجا بس.">
+<meta property="og:title" content="HX: كل هدية في لايفك تستاهل لحظة">
+<meta property="og:url" content="https://m-hesham88.github.io/hx-site/">
+<meta property="og:site_name" content="HX">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:image" content="https://m-hesham88.github.io/hx-site/img7/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="برنامج HX وHX Deck على الموبايل">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://m-hesham88.github.io/hx-site/img7/og.jpg">
+<meta property="og:description" content="أليرتات وأهداف وتحديات للايف تيك توك في OBS وTikTok LIVE Studio. جرّبه 10 أيام ببلاش.">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#09090c">
 <title>HX — كل هدية في لايفك تستاهل لحظة</title>
@@ -22,8 +31,8 @@
   --r:18px;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;overflow-x:hidden}
-body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.7;overflow-x:clip}
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1180px,92vw);margin-inline:auto}
 /* the red slash from the logo, used as the page's signature */
@@ -307,6 +316,112 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
 }
 @media (max-width:560px){.feat,.plans{grid-template-columns:1fr}.f.big{grid-column:auto}.pads{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---------- v7 ---------- */
+section{scroll-margin-top:40px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+nav{background:rgba(9,9,12,.9)}
+nav ul a{display:block;padding:8px 0}
+.nav-price,.burger{display:none}
+.burger{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--tx);font-size:22px;line-height:1;cursor:pointer;font-family:inherit}
+.trial{margin-top:14px;font-weight:700;color:#d5d5e0}
+.trial a{text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--red)}
+.btn-wa,.fab{background:#0e7a40}
+.btn-wa{box-shadow:0 8px 26px -10px rgba(14,122,64,.9)}
+.fab{transition:opacity .25s,transform .2s}
+.fab.away{opacity:0;pointer-events:none}
+.tab,.ltab,.cur button{min-height:44px}
+summary{min-height:44px;align-items:center}
+details{padding:8px 20px}details[open]{padding-bottom:18px}
+.pay .val button,.pay .val .btn{min-height:44px;min-width:76px;justify-content:center}
+.veil::after{content:"";position:absolute;inset:0;background:#07060a;opacity:0;transition:opacity .5s}
+.past .veil::after{opacity:.62}
+.no3d .stage3d{display:block}
+
+/* without 3D: the same window and phone, tilted by the page itself */
+.flat{display:none;position:absolute;inset:0;perspective:1100px}
+.no3d .flat{display:block}
+.no3d .stage3d{height:400px}
+.flat img{position:absolute;height:auto;border-radius:12px;box-shadow:0 30px 70px rgba(0,0,0,.8)}
+.flat img:first-child{width:88%;left:0;top:12%;transform:rotateY(18deg) rotateX(3deg);border:1px solid rgba(255,255,255,.14)}
+.flat img:last-child{width:25%;left:68%;top:24%;transform:rotateY(-14deg) rotateZ(3deg);border:5px solid #2a2932;border-radius:22px}
+@media (max-width:820px){.stage3d{height:min(78vw,430px)}.no3d .stage3d{height:min(72vw,430px)}.veil{background:linear-gradient(180deg,rgba(7,6,10,.22),rgba(7,6,10,.3))}.pop{top:56%}.pop .t{font-size:16px;white-space:nowrap}.goalchip{top:-7%}.vs{top:5%}.kb{display:none}.flat img:last-child{border-width:3px;border-radius:14px}}
+
+/* the window and the phone take about half of the first screen, and grow with it */
+@media (min-width:821px){
+  nav .wrap,.hero .wrap{width:min(max(1600px,78vw),94vw)}
+  .hero{padding:34px 0 64px}
+  .hero .wrap{grid-template-columns:minmax(410px,.72fr) 1fr;gap:clamp(24px,3vw,56px)}
+  .stage3d,.no3d .stage3d{height:clamp(400px,min(39vw,100vh - 262px),1000px);margin-inline-end:calc(-1*min(2.4vw,90px))}
+  .hero h1{white-space:nowrap;font-size:clamp(36px,3.9vw,60px)}
+  .goalchip{top:0}
+  .pads{max-width:680px;margin-inline:auto}
+  .flat img:first-child{width:84%;left:5%}
+}
+@media (max-width:820px){.stage3d,.no3d .stage3d{height:min(82vw,560px);margin-inline:calc(50% - 50vw)}.goalchip{top:-4%}}
+
+/* what helps during the live */
+.spot{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.sp{background:rgba(16,15,22,.72);border:1px solid rgba(255,255,255,.09);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.sp h3{font-size:21px;font-weight:900;line-height:1.4}
+.sp p{color:#b9b9c8;font-size:15px;margin-top:6px}
+.sp .tx{padding:22px 22px 24px}
+.sp img{display:block;width:100%;height:250px;object-fit:cover;object-position:top;border-bottom:1px solid rgba(255,255,255,.08)}
+.sp.deck{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;background:radial-gradient(ellipse 70% 120% at 12% 60%,rgba(255,45,70,.32),transparent 65%),rgba(16,15,22,.72)}
+.sp.deck .tx{padding:44px}
+.sp.deck h3{font-size:clamp(26px,3vw,38px)}
+.sp.deck p{font-size:17px;max-width:520px}
+.sp.deck ul{list-style:none;margin-top:18px;display:grid;gap:10px;font-weight:700}
+.sp.deck small{display:block;margin-top:18px;color:var(--mut);font-size:14px}
+.sp.deck .ph{align-self:end;justify-self:center;width:min(290px,72%);height:430px;margin-top:44px;border:8px solid #23232e;border-bottom:0;border-radius:36px 36px 0 0;overflow:hidden;box-shadow:0 0 90px -20px rgba(255,45,70,.7)}
+.sp.deck img{height:auto;border:0}
+
+/* setup */
+.steps{align-items:start}
+.step{height:100%}
+.step ol{margin:12px 20px 0 0;color:#b9b9c8;font-size:15px;display:grid;gap:7px}
+.step b{color:var(--tx)}
+.win{margin-top:14px;border-radius:12px;background:#0b3d91;color:#fff;padding:14px 16px;font-size:14px;line-height:1.7}
+.win b{color:#fff}
+h1{font-size:clamp(38px,4.6vw,60px)}
+.shot img{height:auto}
+.shot figcaption{position:static;background:rgba(16,15,22,.9);padding:12px 20px}
+.priv{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.priv div{background:rgba(16,15,22,.72);border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:22px}
+.priv b{display:block;font-size:18px;margin-bottom:4px}
+.priv p{color:#b9b9c8;font-size:15px}
+.help{grid-template-columns:minmax(0,460px);justify-content:center}
+
+/* "HX is for the computer" */
+dialog{margin:auto;width:min(420px,92vw);border:1px solid rgba(255,255,255,.14);border-radius:24px;background:#14131b;color:var(--tx);padding:28px 24px;text-align:center;font-family:inherit}
+dialog::backdrop{background:rgba(0,0,0,.72)}
+dialog h2{font-size:25px;margin:6px 0 8px;letter-spacing:0}
+dialog p{color:#c5c5d2;font-size:16px}
+dialog .acts{display:grid;gap:10px;margin-top:20px}
+dialog .btn{justify-content:center;min-height:50px}
+dialog .plain{background:none;border:0;color:#b9b9c8;font:600 14px Cairo,sans-serif;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+dialog a.plain{display:grid;place-items:center}
+
+@media (max-width:980px){
+  nav .wrap{gap:10px}
+  nav .brand{margin-inline-end:auto}
+  .nav-price{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-weight:800;border:1px solid var(--line);border-radius:12px}
+  .burger{display:block}
+  nav ul{position:absolute;top:68px;right:0;left:0;margin:0;flex-direction:column;gap:0;background:#0c0b11;border-bottom:1px solid var(--line);padding:8px 4vw 16px;font-size:17px;color:var(--tx)}
+  nav.open ul{display:flex}
+  nav ul a{padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.06)}
+  .spot,.priv{grid-template-columns:1fr}
+  .sp.deck{grid-template-columns:1fr}
+  .sp.deck .tx{padding:28px 22px 0}
+  .sp.deck .ph{margin-top:28px;height:360px}
+  .hero{padding-top:64px}
+  section{padding:72px 0}
+}
+@media (max-width:560px){nav .btn-red{display:none}.cta .btn{width:100%;justify-content:center}.stats{gap:10px}.sp img{height:220px}
+  .lgrid{grid-template-columns:1fr 1fr;gap:10px}.lcard figcaption{padding:8px 10px;font-size:13px}.lcard figcaption small{display:none}
+  .feat{gap:10px;margin-top:30px}.f{display:grid;grid-template-columns:44px 1fr;padding:16px}.f .ic{grid-row:1/3;font-size:26px}.f h3{margin:0}
+  #journey .sub{display:none}
+}
 </style>
 </head>
 <body>
@@ -316,16 +431,18 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
 <nav>
   <div class="wrap">
     <a class="brand" href="#"><img src="logo.svg" alt="">HX</a>
-    <ul>
-      <li><a href="#journey">بيشتغل إزاي</a></li>
+    <ul id="menu">
+      <li><a href="#live">جديد HX</a></li>
       <li><a href="#features">المميزات</a></li>
-      <li><a href="#layers">الطبقات</a></li>
       <li><a href="#screens">شكل البرنامج</a></li>
+      <li><a href="#setup">طريقة التشغيل</a></li>
       <li><a href="#pricing">الأسعار</a></li>
       <li><a href="#faq">أسئلة</a></li>
       <li><a href="#help">الدعم</a></li>
     </ul>
-    <a class="btn btn-red" href="https://gitlab.com/mh.elnagar.088/hx-releases/-/raw/main/HX-Setup.exe">⬇ نزّل HX</a>
+    <a class="nav-price" href="#pricing">الأسعار</a>
+    <a class="btn btn-red" data-dl href="https://gitlab.com/mh.elnagar.088/hx-releases/-/raw/main/HX-Setup.exe">⬇ نزّل HX</a>
+    <button class="burger" id="burger" type="button" aria-label="القايمة" aria-expanded="false" aria-controls="menu">☰</button>
   </div>
 </nav>
 
@@ -336,21 +453,23 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
     <div>
       <span class="kicker"><i></i> لصنّاع لايف تيك توك</span>
       <h1>كل هدية في لايفك<br><em>تستاهل لحظة.</em></h1>
-      <p class="lead">HX بيحوّل الهدايا والمتابعات واللايكات والتعليقات لأليرتات وطبقات بتتحرك على شاشتك في OBS وTikTok LIVE Studio — بالعربي، ومن غير ما ترفع ولا فيديو على أي موقع.</p>
+      <p class="lead">HX بيحوّل الهدايا والمتابعات واللايكات والتعليقات لأليرتات وطبقات بتتحرك على شاشتك في OBS وTikTok LIVE Studio. بالعربي، ومن غير ما ترفع ولا فيديو على أي موقع.</p>
       <div class="cta">
-        <a class="btn btn-red" href="https://gitlab.com/mh.elnagar.088/hx-releases/-/raw/main/HX-Setup.exe">⬇ نزّل HX ببلاش</a>
+        <a class="btn btn-red" data-dl href="https://gitlab.com/mh.elnagar.088/hx-releases/-/raw/main/HX-Setup.exe">⬇ جرّب HX ببلاش</a>
         <a class="btn btn-ghost" href="#journey">شوف بيشتغل إزاي</a>
       </div>
+      <p class="trial">10 أيام ببلاش، وبعدها <a href="#pricing">من 200 ج في الشهر</a></p>
       <div class="facts">
         <span>📦 <b>24 ميجا</b> بس</span>
         <span>🪟 ويندوز <b>10 و11</b></span>
         <span>⚡ خفيف على <b>المعالج</b></span>
-        <span>🇪🇬 <b>عربي مصري</b></span>
+        <span>🌍 <b>عربي وEnglish</b></span>
       </div>
     </div>
 
     <div>
       <div class="stage3d" id="stage3d">
+        <div class="flat" role="img" aria-label="برنامج HX على الكمبيوتر، وHX Deck على الموبايل"><img src="img7/hero-app.webp" width="1028" height="642" loading="lazy" alt=""><img src="img7/deck.webp" width="560" height="1008" loading="lazy" alt=""></div>
         <div class="goalchip">🎯 هدف الورد <span dir="ltr" id="goalN">300 / 1000</span></div>
         <div class="pop" id="pop"><div class="t" id="popT"></div></div>
         <div class="say" id="say"></div>
@@ -364,23 +483,22 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
         <button class="pad" data-k="5"><kbd>5</kbd><span>🔊</span>قراية</button>
         <button class="pad" data-k="6"><kbd>6</kbd><span>❄️</span>تلج</button>
       </div>
-      <p class="pads-note">دوس على الأزرار (أو 1 لـ6 من الكيبورد) وشوف اللي بيحصل في لايفك</p>
+      <p class="pads-note">دوس على الأزرار <span class="kb">(أو 1 لـ6 من الكيبورد)</span> وشوف اللي بيحصل في لايفك</p>
     </div>
   </div>
 </header>
 
 <div class="wrap stats rv">
-  <div class="stat"><b>0</b><span>ميجا نت للأليرتات</span></div>
+  <div class="stat"><b>0</b><span>فيديوهات بترفعها على النت</span></div>
   <div class="stat"><b>10</b><span>أيام تجربة ببلاش</span></div>
-  <div class="stat"><b>17</b><span>شكل للأهداف</span></div>
-  <div class="stat"><b>24</b><span>ميجا حجم البرنامج</span></div>
+  <div class="stat"><b>25</b><span>شكل للأهداف</span></div>
+  <div class="stat"><b>9</b><span>براويز للكاميرا</span></div>
 </div>
 
 <!-- ============ JOURNEY ============ -->
 <section class="journey glass" id="journey">
   <div class="wrap center rv">
-    <div class="eyebrow">رحلة الهدية</div>
-    <h2>من موبايل المتابع… لشاشة لايفك في أقل من ثانية</h2>
+    <h2>من موبايل المتابع… لشاشة لايفك على طول</h2>
     <p class="sub">انزل بالراحة وتابع الوردة وهي ماشية</p>
   </div>
   <div class="wrap">
@@ -399,13 +517,12 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
 <!-- ============ LOCAL ============ -->
 <section id="local">
   <div class="wrap center rv">
-    <div class="eyebrow">من جهازك، مش من النت</div>
     <h2>أليرتاتك على جهازك… فلايفك ما يقطّعش</h2>
     <p class="sub">الفيديوهات والأصوات متخزّنة عندك، وHX بيعرضها لـOBS من جوّه نفس الجهاز.</p>
   </div>
   <div class="wrap vsgrid rv">
     <div class="vsbox bad"><h3>🌐 مواقع الأليرتات الأونلاين</h3><div class="flow"><i>سيرفر الموقع</i><em>←</em><i>النت بتاعك</i><em>←</em><i>OBS</i></div><p>كل أليرت بيتنزّل من النت وإنت لايف، وبياخد من سرعة الرفع بتاعة البث.</p></div>
-    <div class="vsbox good"><h3>⚡ HX</h3><div class="flow"><i>جهازك</i><em>←</em><i>OBS</i></div><p>من الهارد لـOBS على نفس الجهاز. الأليرتات مش محتاجة نت خالص.</p></div>
+    <div class="vsbox good"><h3>⚡ HX</h3><div class="flow"><i>جهازك</i><em>←</em><i>OBS</i></div><p>الفيديو والصوت من الهارد لـOBS على نفس الجهاز. النت بيجيب خبر الهدية من تيك توك بس.</p></div>
   </div>
   <div class="wrap perks rv">
     <div>📶<b>النت كله للبث</b><span>الصورة والصوت بس هما اللي بيستخدموا الرفع.</span></div>
@@ -415,31 +532,67 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
   </div>
 </section>
 
+<!-- ============ DURING THE LIVE ============ -->
+<section id="live">
+  <div class="wrap center rv">
+    <h2>حاجات هتفرق معاك وانت لايف</h2>
+  </div>
+  <div class="wrap spot">
+    <article class="sp deck rv">
+      <div class="tx">
+        <h3><span style="white-space:nowrap">HX Deck</span>: موبايلك بقى لوحة تحكم</h3>
+        <p>زراير كبيرة على الموبايل، تتحكم بيها وانت قاعد قدام الكاميرا.</p>
+        <ul>
+          <li>🎙️ اقفل المايك وصوت الكمبيوتر والكاميرا</li>
+          <li>🎬 بدّل مشاهد OBS، واخفي أو اظهر أي حاجة فيها</li>
+          <li>🎆 شغّل الصواريخ والتحديات واكتم الأليرتات</li>
+          <li>⏱️ تايمر وعدّ تنازلي</li>
+        </ul>
+        <small>من غير تطبيق: بيفتح في متصفح الموبايل، والموبايل والكمبيوتر على نفس الواي فاي.</small>
+      </div>
+      <div class="ph"><img src="img7/deck.webp" width="560" height="1008" loading="lazy" alt="HX Deck على الموبايل: زراير المايك والكاميرا وصوت الكمبيوتر ومشاهد OBS"></div>
+    </article>
+    <article class="sp rv">
+      <img src="img7/entrance.webp" width="880" height="917" loading="lazy" alt="اختيار مشرف يشتغل له أليرت دخول باسمه">
+      <div class="tx"><h3>أليرت دخول باسم الشخص</h3><p>اختار مشرف، أو اكتب يوزر داعمك، واديله فيديو خاص بيه. يشتغل مع أول تفاعل ليه أو كل ما يدخل.</p></div>
+    </article>
+    <article class="sp rv">
+      <img src="img7/sticker-list.webp" width="880" height="363" loading="lazy" alt="قايمة ستيكرات، وكل ستيكر ليه صوت" style="object-position:right top">
+      <div class="tx"><h3>ستيكرات بتتكلم</h3><p>اربط ستيكرات حسابك بأصوات. أول ما حد يبعت الستيكر في التعليقات، صوته يشتغل في اللايف.</p></div>
+    </article>
+    <article class="sp rv">
+      <img src="img7/english.webp" width="1000" height="720" loading="lazy" alt="برنامج HX بالإنجليزي والشكل الفاتح" style="object-position:left top">
+      <div class="tx"><h3>عربي أو English، غامق أو فاتح</h3><p>غيّر لغة البرنامج وشكله من الإعدادات. ولغة الكلام اللي على الشاشة ليها اختيار لوحدها.</p></div>
+    </article>
+  </div>
+</section>
+
 <!-- ============ FEATURES ============ -->
 <section id="features">
   <div class="wrap center rv">
-    <div class="eyebrow">كل حاجة في مكان واحد</div>
     <h2>كل اللي لايفك محتاجه في برنامج واحد</h2>
     <p class="sub">من غير مواقع ولا اشتراكات بره ولا رفع فيديوهات</p>
   </div>
   <div class="wrap feat">
-    <div class="f big rv"><span class="new">جديد</span><div class="ic">🔔</div><h3>أليرتات بفيديوهاتك</h3><p>لكل هدية أليرت بفيديو وصوت من جهازك. مفتاح تشغيل أخضر وأحمر، وزرار صوت لكل أليرت، وزرار واحد يكتم الكل وقت ما تحب.</p></div>
-    <div class="f rv" style="--c:rgba(255,196,77,.18)"><div class="ic">🎯</div><h3>أهداف بتتملي</h3><p>17 شكل: كوباية شاي، فانوس، قلب، نجمة، كاس، قطة…</p></div>
-    <div class="f rv" style="--c:rgba(255,106,61,.2)"><div class="ic">🎆</div><h3>صواريخ</h3><p>كل هدية = صاروخ، بصورة صاحبها، وشرار بيرسم الهدية</p></div>
-    <div class="f rv" style="--c:rgba(62,230,168,.15)"><div class="ic">🏆</div><h3>التحديات</h3><p>تحدي هدية، كوينز، سباثون، وفرق ضد بعض</p></div>
-    <div class="f rv"><div class="ic">👑</div><h3>التوب والترتيب</h3><p>أعلى الداعمين، آخر هدية، وأعلى هدية في الأسبوع</p></div>
-    <div class="f rv" style="--c:rgba(62,230,168,.15)"><div class="ic">🔊</div><h3>قراية التعليقات</h3><p>بصوت مصري طبيعي (سلمى وشاكر)، وببلاش</p></div>
-    <div class="f rv" style="--c:rgba(255,196,77,.18)"><div class="ic">🛡</div><h3>الإشراف من البرنامج</h3><p>كتم وحظر ومشرف بيوصلوا لحسابك على تيك توك</p></div>
-    <div class="f big rv" style="--c:rgba(255,106,61,.2)"><div class="ic">🖼</div><h3>براويز وطبقات</h3><p>9 أشكال برواز للكاميرا، عدّاد متابعين، آخر إعجاب، شريط هدايا، صندوق تعليقات فوق اللعبة — ولينك واحد يشتغل في OBS وTikTok LIVE Studio.</p></div>
-    <div class="f big rv"><div class="ic">🎬</div><h3>اعمل أليرتك بنفسك</h3><p>اختار أي فيديو من جهازك، وHX يشيل الخلفية ويجهّزه أليرت — من غير برامج تانية.</p></div>
+    <div class="f big rv"><div class="ic">🔔</div><h3>أليرتات بفيديوهاتك</h3><p>لكل هدية أليرت بفيديو وصوت من جهازك. وكمان للمتابعة، والمشاركة، واللايكات، والاشتراك، والقلب البرتقالي. وزرار واحد يكتم الكل.</p></div>
+    <div class="f rv"><div class="ic">🎯</div><h3>أهداف بتتملي</h3><p>25 شكل. الهدف للايف واحد أو يكمّل معاك في اللي بعده، ولما يتملي يكبر لوحده.</p></div>
+    <div class="f rv"><div class="ic">🎆</div><h3>صواريخ</h3><p>كل هدية تطلّع صاروخ بصورة صاحبها، وينفجر باسمه.</p></div>
+    <div class="f rv"><div class="ic">🏆</div><h3>التحديات</h3><p>تحدي هدايا، وعملات، وسباثون، وفرق ضد بعض.</p></div>
+    <div class="f rv"><div class="ic">👑</div><h3>التوب والترتيب</h3><p>أعلى الداعمين، وآخر هدية، وأعلى هدية في الأسبوع.</p></div>
+    <div class="f rv"><div class="ic">🔊</div><h3>قراية التعليقات</h3><p>بصوت مصري طبيعي. تختار مين يتقري: المتابعين، أو نادي المعجبين، أو المشرفين، أو من لفل معيّن.</p></div>
+    <div class="f rv"><div class="ic">🛡</div><h3>الإشراف من البرنامج</h3><p>اكتم واحظر من HX ويتنفّذ على تيك توك، بعد ما تدخل بحسابك.</p></div>
+    <div class="f big rv"><div class="ic">🖼</div><h3>براويز وطبقات</h3><p>9 براويز للكاميرا، وعدّاد متابعين، وآخر إعجاب، وشريط هدايا، وعدّاد كومبو، وجرّة ومدفع هدايا، وتعليقات فوق اللعبة. كلهم في OBS وTikTok LIVE Studio.</p></div>
+    <div class="f rv"><div class="ic">💬</div><h3>تعليقات جوّه OBS</h3><p>دوك تقرا منه وتكتم وتحظر من غير ما تسيب OBS.</p></div>
+    <div class="f rv"><div class="ic">🎄</div><h3>أشكال المناسبات</h3><p>تلج، وزلاجة سانتا، وعدّاد رأس السنة. وبتظهر في وقتها بس.</p></div>
+    <div class="f big rv"><div class="ic">🎬</div><h3>اعمل أليرتك بنفسك</h3><p>اختار فيديو خلفيته سودا، وHX يخلّي الأسود شفاف ويحفظهولك جاهز للأليرتات، من غير برامج تانية.</p></div>
+    <div class="f big rv"><div class="ic">💬</div><h3>كلام على الشاشة</h3><p>اكتب جملة تظهر للناس، أو اعرض تعليق مميز، أو حسابات السوشيال بتاعتك.</p></div>
   </div>
 </section>
 
 <!-- ============ SCREENS ============ -->
 <section id="screens" class="glass">
   <div class="wrap center rv">
-    <div class="eyebrow">شكل البرنامج</div>
-    <h2>واجهة عربي، سهلة وواضحة</h2>
+    <h2>كل حاجة في مكانها، وبالعربي</h2>
   </div>
   <div class="wrap screens rv">
     <div class="tabs" id="tabs">
@@ -449,17 +602,17 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
       <button class="tab" data-img="goals" data-cap="الأهداف: اختار الشكل واللون">🎯 الأهداف</button>
       <button class="tab" data-img="ranking" data-cap="الترتيب: مين داعمك الأول">👑 الترتيب</button>
       <button class="tab" data-img="challenges" data-cap="التحديات: هدايا وكوينز وفرق">🏆 التحديات</button>
-      <button class="tab" data-img="frames" data-cap="برواز الكاميرا: 9 أشكال">🖼 البراويز</button>
+      <button class="tab" data-img="camframe" data-cap="برواز الكاميرا: 9 أشكال">🖼 البراويز</button>
+      <button class="tab" data-img="stickers" data-cap="ستيكرات بالأصوات: كل ستيكر ليه صوت">🔊 الستيكرات</button>
       <button class="tab" data-img="chat" data-cap="التعليقات والهدايا: كل حاجة لحظة بلحظة">💬 التعليقات</button>
     </div>
-    <figure class="shot"><img id="shotImg" src="shots/home.png" alt=""><figcaption id="shotCap">الرئيسية: الاتصال والاشتراك وأرقام لايفك</figcaption></figure>
+    <figure class="shot"><img id="shotImg" src="img7/home.webp" width="1280" height="800" loading="lazy" alt="صفحة الرئيسية في برنامج HX"><figcaption id="shotCap">الرئيسية: الاتصال والاشتراك وأرقام لايفك</figcaption></figure>
   </div>
 </section>
 
 <!-- ============ LAYERS ============ -->
 <section id="layers">
   <div class="wrap center rv">
-    <div class="eyebrow">الطبقات</div>
     <h2>طبقات جاهزة… انسخ اللينك وحطه في OBS</h2>
     <p class="sub">كل صورة هنا متصوّرة من HX نفسه. اختار الشكل ولوّنه بألوانك.</p>
     <div class="ltabs" id="ltabs">
@@ -467,58 +620,50 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
     </div>
   </div>
   <div class="wrap lgrid rv" id="lgrid">
-    <figure class="lcard" data-g="goal"><img src="layers/goal-like.png" alt="" loading="lazy"><figcaption>هدف اللايكات <small>17 شكل</small></figcaption></figure>
-    <figure class="lcard" data-g="goal"><img src="layers/goal-gift.png" alt="" loading="lazy"><figcaption>هدف الهدايا <small>بيتملي لايف</small></figcaption></figure>
-    <figure class="lcard" data-g="rank"><img src="layers/rank-gifts.png" alt="" loading="lazy"><figcaption>ترتيب الهدايا <small>أشكال كتير</small></figcaption></figure>
-    <figure class="lcard" data-g="rank"><img src="layers/top-rankers.png" alt="" loading="lazy"><figcaption>توب 3 الداعمين</figcaption></figure>
-    <figure class="lcard" data-g="card"><img src="layers/total-followers.png" alt="" loading="lazy"><figcaption>عدّاد المتابعين <small>4 أشكال</small></figcaption></figure>
-    <figure class="lcard" data-g="card"><img src="layers/treasure-box.png" alt="" loading="lazy"><figcaption>صندوق الكنز</figcaption></figure>
-    <figure class="lcard" data-g="card"><img src="layers/star-card.png" alt="" loading="lazy"><figcaption>كارت النجم</figcaption></figure>
-    <figure class="lcard" data-g="card"><img src="layers/last-like.png" alt="" loading="lazy"><figcaption>آخر إعجاب</figcaption></figure>
-    <figure class="lcard" data-g="rank"><img src="shots/challenges.png" alt="" loading="lazy" style="object-fit:cover;object-position:right top"><figcaption>التحديات <small>هدايا وفرق</small></figcaption></figure>
+    <figure class="lcard" data-g="goal"><img src="img7/layer-goal-like.webp" alt="هدف اللايكات" loading="lazy"><figcaption>هدف اللايكات <small>25 شكل</small></figcaption></figure>
+    <figure class="lcard" data-g="goal"><img src="img7/layer-goal-gift.webp" alt="هدف الهدايا" loading="lazy"><figcaption>هدف الهدايا <small>بيتملي لايف</small></figcaption></figure>
+    <figure class="lcard" data-g="rank"><img src="img7/layer-rank-gifts.webp" alt="ترتيب الهدايا" loading="lazy"><figcaption>ترتيب الهدايا <small>أشكال كتير</small></figcaption></figure>
+    <figure class="lcard" data-g="rank"><img src="img7/layer-top-rankers.webp" alt="أعلى 3 داعمين" loading="lazy"><figcaption>توب 3 الداعمين</figcaption></figure>
+    <figure class="lcard" data-g="card"><img src="img7/layer-total-followers.webp" alt="عدّاد المتابعين" loading="lazy"><figcaption>عدّاد المتابعين <small>8 أشكال</small></figcaption></figure>
+    <figure class="lcard" data-g="card"><img src="img7/layer-treasure-box.webp" alt="صندوق الكنز" loading="lazy"><figcaption>صندوق الكنز</figcaption></figure>
+    <figure class="lcard" data-g="card"><img src="img7/layer-star-card.webp" alt="كارت النجم" loading="lazy"><figcaption>كارت النجم</figcaption></figure>
+    <figure class="lcard" data-g="card"><img src="img7/layer-last-like.webp" alt="آخر إعجاب" loading="lazy"><figcaption>آخر إعجاب</figcaption></figure>
+    <figure class="lcard" data-g="rank"><img src="img7/layer-challenges.webp" alt="تحدي الهدايا بين فريقين" loading="lazy"><figcaption>التحديات <small>هدايا وفرق</small></figcaption></figure>
   </div>
-  <p class="lmore wrap">وكمان: <b>صواريخ، براويز كاميرا، شريط هدايا، صندوق تعليقات فوق اللعبة، وأكتر</b> — كلهم بلينك واحد في OBS وTikTok LIVE Studio.</p>
-</section>
-
-<!-- ============ LIGHT ============ -->
-<section class="light" id="light">
-  <div class="slash"></div>
-  <div class="wrap rv">
-    <div class="eyebrow">أخف من الأول بكتير</div>
-    <h2>اتبنى من جديد عشان يبقى خفيف على جهازك</h2>
-    <p class="sub">HX اتنقل لمحرّك جديد: التسطيب بقى أصغر 4 مرات، والطبقات ناعمة على المعالج حتى لو مش مفعّل تسريع الهاردوير في OBS.</p>
-    <div class="bars" id="bars">
-      <div class="bar-row old"><span>النسخة القديمة</span><div class="b"><i data-w="100"></i></div><small>105 ميجا</small></div>
-      <div class="bar-row new"><span>HX دلوقتي</span><div class="b"><i data-w="23"></i></div><small>24 ميجا</small></div>
-    </div>
-  </div>
+  <p class="lmore wrap">وكمان: <b>صواريخ، براويز كاميرا، شريط هدايا، صندوق تعليقات فوق اللعبة، وأكتر</b>. كل طبقة ليها لينك تحطه في OBS أو TikTok LIVE Studio.</p>
 </section>
 
 <!-- ============ STEPS ============ -->
-<section class="glass">
+<section class="glass" id="setup">
   <div class="wrap center rv">
-    <div class="eyebrow">ابدأ في 3 دقايق</div>
     <h2>3 خطوات وتبقى جاهز للايف</h2>
   </div>
   <div class="wrap steps">
-    <div class="step rv"><h3>نزّل وسطّب</h3><p>ملف واحد صغير، وبيتحدّث لوحده بعد كده.</p></div>
-    <div class="step rv"><h3>اكتب اسم حسابك</h3><p>اكتب يوزر تيك توك بتاعك، وHX يلاقي اللايف لوحده أول ما تفتح.</p></div>
-    <div class="step rv"><h3>حط اللينك في OBS</h3><p>انسخ اللينك وحطه «مصدر متصفح» — زي <code>localtest.me</code> — وخلاص.</p></div>
+    <div class="step rv"><h3>نزّل وسطّب</h3><p>ملف واحد صغير على الكمبيوتر، وبيتحدّث لوحده بعد كده.</p>
+      <div class="win">لو ظهرتلك شاشة زرقا من ويندوز «Windows protected your PC»، دوس <b>More info</b> وبعدها <b>Run anyway</b>. بتظهر عشان البرنامج لسه جديد على ويندوز.</div></div>
+    <div class="step rv"><h3>اربط حسابك</h3><p>في الصفحة الرئيسية، ادخل بحساب تيك توك أو اكتب اسم حسابك. وأول ما تفتح لايف، HX يتوصّل لوحده.</p></div>
+    <div class="step rv"><h3>حط اللينك في OBS</h3>
+      <ol>
+        <li>في HX افتح «الأليرتات» ودوس <b>نسخ اللينك</b>.</li>
+        <li>في OBS، تحت في <b>Sources</b>، دوس <b>+</b> واختار <b>Browser</b>.</li>
+        <li>الصق اللينك في خانة <b>URL</b>، ودوس <b>OK</b>.</li>
+        <li>ارجع لـHX ودوس <b>▶ تجربة</b>.</li>
+      </ol>
+      <p>على TikTok LIVE Studio؟ نفس اللينك، ضيفه كمصدر <b>Link</b>.</p></div>
   </div>
 </section>
 
 <!-- ============ PRICING ============ -->
 <section id="pricing">
   <div class="wrap center rv">
-    <div class="eyebrow">الأسعار</div>
-    <h2>جرّب ببلاش، وبعدين اختار اللي يناسبك</h2>
+    <h2>جرّب 10 أيام ببلاش، وبعدين اختار اللي يناسبك</h2>
     <p class="sub">كل الباقات فيها <b style="color:var(--tx)">كل المميزات</b>. الفرق في المدة بس.</p>
     <div class="cur" id="cur"><button class="on" data-c="egp">🇪🇬 جنيه مصري</button><button data-c="usd">🌍 دولار</button></div>
   </div>
   <div class="wrap plans" id="plans"></div>
   <p class="wrap usd-note">الأسعار بالدولار للي برّه مصر. <a id="usdWa" target="_blank" rel="noopener" style="color:var(--mint);font-weight:800">كلّمنا على واتساب</a> ونبعتلك طريقة دفع تناسب بلدك، أو ادفع على طول من <a href="https://tikalert-eg.com/MH.Gaming" target="_blank" rel="noopener" style="color:var(--mint);font-weight:800">لينك الدفع</a>.</p>
   <div class="wrap promise">
-    <div>🎁<b>10 أيام تجربة ببلاش</b>أول ما تسطّب، من غير فيزا.</div>
+    <div>🎁<b>10 أيام ببلاش</b>بتبدأ أول ما تسطّب، ومن غير فيزا.</div>
     <div>✅<b>كل المميزات في كل الباقات</b>من غير أي حاجة مقفولة.</div>
     <div>🛡<b>لايفك عمره ما يتقفل</b>لو الاشتراك خلص في النص، اللايف بيكمّل عادي.</div>
     <div>⚡<b>تفعيل في نفس اليوم</b>ابعت كود جهازك على واتساب وخلاص.</div>
@@ -527,39 +672,49 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
 
 <!-- ============ SUBSCRIBE ============ -->
 <section id="subscribe" class="glass">
-  <div class="wrap center rv"><div class="eyebrow">إزاي تشترك</div><h2>4 خطوات والبرنامج يتفعّل</h2></div>
+  <div class="wrap center rv"><h2>4 خطوات والبرنامج يتفعّل</h2></div>
   <div class="wrap subs rv">
     <div class="sb"><b>انسخ كود جهازك</b><span>هتلاقيه في صفحة «الرئيسية» في HX، جنب زرار «نسخ الكود».</span></div>
     <div class="sb"><b>اختار الباقة</b><span>شهر، 3 شهور، 6 شهور، سنة، أو دائم.</span></div>
     <div class="sb"><b>حوّل وبلّغنا على واتساب</b><span>حوّل تمن الباقة، وابعت صورة التحويل مع كود جهازك.</span></div>
-    <div class="sb"><b>البرنامج يتفعّل</b><span>ابعتلك كود التفعيل، تحطه في HX وخلاص. غالبًا في نفس اليوم.</span></div>
+    <div class="sb"><b>البرنامج يتفعّل</b><span>نبعتلك كود التفعيل، تحطه في HX وخلاص. غالبًا في نفس اليوم.</span></div>
   </div>
   <div class="wrap pays rv">
     <div class="pay"><div class="ph"><i style="background:#e60000">📱</i>فودافون كاش أو إنستاباي</div><div class="val"><code>01010220095</code><button data-copy="01010220095">نسخ</button></div><small>فودافون كاش، أو إنستاباي على رقم الموبايل.</small><div class="val"><code style="font-size:15px">mhesham.aaib@instapay</code><button data-copy="mhesham.aaib@instapay">نسخ</button></div><small>أو حوّل من إنستاباي على العنوان ده.</small></div>
-    <div class="pay" id="payLink"><div class="ph"><i style="background:#1f6feb">🌍</i>برّه مصر</div><div class="val"><code style="font-size:14px">لينك الدفع</code><a class="btn btn-ghost" href="https://tikalert-eg.com/MH.Gaming" target="_blank" rel="noopener" style="padding:5px 12px;font-size:13px">افتح اللينك</a></div><small>ادفع بالفيزا من أي بلد، واكتب في الرسالة إنها اشتراك HX وكود جهازك.</small></div>
+    <div class="pay" id="payLink"><div class="ph"><i style="background:#1f6feb">🌍</i>برّه مصر</div><div class="val"><code style="font-size:14px">لينك الدفع</code><a class="btn btn-ghost" href="https://tikalert-eg.com/MH.Gaming" target="_blank" rel="noopener" style="padding:5px 12px;font-size:13px">افتح اللينك</a></div><small>ادفع بالفيزا من أي بلد، واكتب في الرسالة إنها اشتراك HX وكود جهازك. هتلاقي الصفحة باسم MH.Gaming، صاحب برنامج HX.</small></div>
   </div>
   <p class="paynote wrap"><a class="btn btn-wa" href="https://wa.me/201142112009?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%83%20%D9%81%D9%8A%20HX.%20%D9%83%D9%88%D8%AF%20%D8%AC%D9%87%D8%A7%D8%B2%D9%8A%3A%20" target="_blank" rel="noopener"><i class="wa-ic" aria-hidden="true"></i> ابدأ الاشتراك على واتساب</a></p>
 </section>
 
+<!-- ============ PRIVACY ============ -->
+<section id="privacy">
+  <div class="wrap center rv"><h2>حاجتك بتفضل عندك</h2></div>
+  <div class="wrap priv rv">
+    <div><b>🎬 فيديوهاتك وإعداداتك</b><p>متخزّنة على جهازك انت، وما بتترفعش عندنا.</p></div>
+    <div><b>🔑 حساب تيك توك</b><p>بتدخل من صفحة تيك توك نفسها جوّه HX، والدخول بيتحفظ على جهازك بس. وتقدر تستخدم الأليرتات من غيره.</p></div>
+    <div><b>🔊 قراية التعليقات</b><p>لو شغّلتها، نص التعليق بيروح لخدمة أصوات مايكروسوفت عشان يتقري. مقفولة؟ مفيش حاجة بتتبعت.</p></div>
+  </div>
+</section>
+
 <!-- ============ FAQ ============ -->
 <section id="faq" class="glass">
-  <div class="wrap center rv"><div class="eyebrow">عندك سؤال؟</div><h2>أسئلة بتتسأل كتير</h2></div>
+  <div class="wrap center rv"><h2>أسئلة بتتسأل كتير</h2></div>
   <div class="wrap faq">
     <details class="rv"><summary>هل لازم أرفع فيديوهاتي على أي موقع؟</summary><p>لأ خالص. كل الفيديوهات والأصوات بتفضل على جهازك، وOBS بيقراها من HX مباشرة.</p></details>
     <details class="rv"><summary>بيشتغل مع TikTok LIVE Studio؟</summary><p>أيوه. نفس اللينك بيشتغل في OBS وفي TikTok LIVE Studio.</p></details>
-    <details class="rv"><summary>هيتقّل جهازي وأنا بلعب؟</summary><p>HX اتعمل مخصوص عشان يبقى خفيف: التسطيب 24 ميجا، والطبقات ناعمة على المعالج من غير ما تشغّل تسريع الهاردوير.</p></details>
-    <details class="rv"><summary>ويندوز ممكن يحذّرني وأنا بسطّب؟</summary><p>البرنامج جديد فممكن ويندوز يسألك أول مرة. دوس «More info» وبعدين «Run anyway». البرنامج نضيف ومبعوت لمايكروسوفت للمراجعة.</p></details>
+    <details class="rv"><summary>هيتقّل جهازي وأنا بلعب؟</summary><p>HX معمول عشان يبقى خفيف، والطبقات بتتحرك بنعومة من غير ما تشغّل تسريع الهاردوير في OBS.</p></details>
+    <details class="rv"><summary>ويندوز ممكن يحذّرني وأنا بسطّب؟</summary><p>أيوه، أول مرة بس، عشان البرنامج لسه جديد على ويندوز. دوس «More info» وبعدين «Run anyway».</p></details>
+    <details class="rv"><summary>ينفع يشتغل من الموبايل بس؟</summary><p>لأ. HX بيتسطّب على كمبيوتر ويندوز 10 أو 11. الموبايل بتستخدمه كلوحة تحكم بـHX Deck.</p></details>
+    <details class="rv"><summary>لازم أدخل بحساب تيك توك؟</summary><p>للأليرتات لأ، اسم حسابك كفاية. الدخول محتاجه عشان الكتم والحظر يتنفّذوا على تيك توك، وعشان ستيكراتك تظهر.</p></details>
     <details class="rv"><summary>لو غيّرت جهازي، الترخيص يروح؟</summary><p>كلّمنا على <a href="https://wa.me/201142112009?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%BA%D9%8A%D9%91%D8%B1%D8%AA%20%D8%AC%D9%87%D8%A7%D8%B2%D9%8A%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%86%D9%82%D9%84%20%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%20HX" target="_blank" rel="noopener" style="color:var(--mint);font-weight:700">واتساب</a> ونفعّلهولك على الجهاز الجديد.</p></details>
   </div>
 </section>
 
 <!-- ============ HELP ============ -->
 <section id="help">
-  <div class="wrap center rv"><div class="eyebrow">محتاج مساعدة؟</div><h2>إحنا معاك</h2></div>
+  <div class="wrap center rv"><h2>إحنا معاك</h2></div>
   <div class="wrap help rv">
     <div class="hc"><span class="i" style="color:#25d366"><i class="wa-ic" aria-hidden="true"></i></span><b>واتساب</b><span>أسرع طريقة: سؤال، مشكلة، أو تفعيل.</span><a class="btn btn-wa" href="https://wa.me/201142112009?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D9%85%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9%20%D9%81%D9%8A%20HX" target="_blank" rel="noopener">كلّمنا</a></div>
-    <div class="hc"><span class="i">✈️</span><b>قناة تليجرام</b><span>كل تحديث جديد يوصلك أول بأول.</span><span class="soon">قريب</span></div>
-    <div class="hc"><span class="i">🎮</span><b>سيرفر Discord</b><span>مجتمع HX: أسئلة، أفكار، واعرض لايفك.</span><span class="soon">قريب</span></div>
   </div>
 </section>
 
@@ -571,7 +726,7 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
       <h2>جاهز تخلّي لايفك أحلى؟</h2>
       <p class="sub" style="margin:0 auto">نزّل HX دلوقتي وجرّبه في لايفك الجاي.</p>
       <div class="cta">
-        <a class="btn btn-red" href="https://gitlab.com/mh.elnagar.088/hx-releases/-/raw/main/HX-Setup.exe">⬇ نزّل HX ببلاش</a>
+        <a class="btn btn-red" data-dl href="https://gitlab.com/mh.elnagar.088/hx-releases/-/raw/main/HX-Setup.exe">⬇ جرّب HX ببلاش</a>
         <a class="btn btn-ghost" href="https://wa.me/201142112009?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20HX" target="_blank" rel="noopener"><i class="wa-ic" aria-hidden="true"></i> كلّمنا واتساب</a>
       </div>
     </div>
@@ -585,6 +740,19 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
     <a class="wa" href="https://wa.me/201142112009?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%B9%D9%86%20HX" target="_blank" rel="noopener"><i class="wa-ic" aria-hidden="true"></i> واتساب: <span dir="ltr">01142112009</span></a>
   </div>
 </footer>
+
+<dialog id="pc" aria-labelledby="pcT">
+  <div style="font-size:44px" aria-hidden="true">💻</div>
+  <h2 id="pcT">HX بيتسطّب على الكمبيوتر</h2>
+  <p>محتاج ويندوز 10 أو 11. ابعت اللينك لنفسك، وافتحه من الكمبيوتر.</p>
+  <div class="acts">
+    <button class="btn btn-red" id="pcShare" type="button">ابعت اللينك</button>
+    <a class="btn btn-wa" id="pcWa" target="_blank" rel="noopener"><i class="wa-ic" aria-hidden="true"></i> ابعته لنفسي على واتساب</a>
+    <button class="btn btn-ghost" id="pcCopy" type="button">انسخ اللينك</button>
+    <a class="plain" id="pcFile">نزّل ملف الويندوز برضه</a>
+    <button class="plain" id="pcClose" type="button">اقفل</button>
+  </div>
+</dialog>
 
 <script>
 /* ---------- hero pads → the 3D studio ---------- */
@@ -614,16 +782,41 @@ const ACT = {
   1: ()=>showAlert(),
   2: ()=>{ S3().rockets && S3().rockets(); showAlert(GIFTS[5]); },
   3: ()=>{ setGoal(goal+180); S3().goal && S3().goal(.18); },
-  4: challenge, 5: speak, 6: ()=>S3().snow && S3().snow(),
+  4: challenge, 5: speak, 6: ()=>{ if (S3().snow) S3().snow(); else { $('say').textContent = '❄️ التلج بينزل على لايفك'; $('say').classList.add('show'); clearTimeout(sayT); sayT = setTimeout(()=>$('say').classList.remove('show'), 2800); } },
 };
 let idle = 0;
 function press(k){ const b = document.querySelector('.pad[data-k="'+k+'"]'); if(!b) return; b.classList.add('on'); setTimeout(()=>b.classList.remove('on'), 300); ACT[k](); idle = 0; }
 document.querySelectorAll('.pad').forEach(b=>b.onclick=()=>press(b.dataset.k));
 addEventListener('keydown', e=>{ if (ACT[e.key] && !e.target.closest('input,textarea')) press(e.key); });
-setInterval(()=>{ idle++; if (idle < 3 || scrollY > innerHeight) return; const r = Math.random();
+const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (!CALM) setInterval(()=>{ idle++; if (idle < 3 || scrollY > innerHeight) return; const r = Math.random();
   if (r < .55) showAlert(); else if (r < .7) { S3().rockets && S3().rockets(); } else if (r < .85) speak(); else { setGoal(goal+90); S3().goal && S3().goal(.09); } }, 3000);
 // no WebGL → plain page
 try { const c = document.createElement('canvas'); if (!(c.getContext('webgl2') || c.getContext('webgl'))) throw 0; } catch (e) { document.documentElement.classList.add('no3d'); }
+
+/* ---------- menu, phones, scroll ---------- */
+const nav = document.querySelector('nav'), burger = $('burger');
+const menu = on => { nav.classList.toggle('open', on); burger.setAttribute('aria-expanded', on); burger.textContent = on ? '✕' : '☰'; };
+burger.onclick = () => menu(!nav.classList.contains('open'));
+$('menu').addEventListener('click', e => { if (e.target.closest('a')) menu(false); });
+addEventListener('keydown', e => { if (e.key === 'Escape') menu(false); });
+document.addEventListener('click', e => { if (!nav.contains(e.target)) menu(false); });
+const SITE = 'https://m-hesham88.github.io/hx-site/', LINK_MSG = 'لينك تحميل HX للكمبيوتر: ' + SITE;
+if (!/Windows NT/.test(navigator.userAgent)) {
+  document.querySelectorAll('[data-dl]').forEach(a => { if (a.closest('.cta')) a.textContent = '💻 ابعت اللينك للكمبيوتر'; a.onclick = e => { e.preventDefault(); $('pc').showModal(); }; });
+}
+$('pcFile').href = document.querySelector('[data-dl]').href;
+$('pcWa').href = 'https://wa.me/?text=' + encodeURIComponent(LINK_MSG);
+if (navigator.share) $('pcShare').onclick = () => navigator.share({ title: 'HX', text: 'لينك تحميل HX للكمبيوتر', url: SITE }).catch(() => {}); else $('pcShare').remove();
+$('pcCopy').onclick = async () => { try { await navigator.clipboard.writeText(SITE); $('pcCopy').textContent = 'اتنسخ ✓'; } catch (e) { $('pcCopy').textContent = SITE; } };
+$('pcClose').onclick = () => $('pc').close();
+$('pc').addEventListener('click', e => { if (e.target === $('pc')) $('pc').close(); });
+const past = () => document.documentElement.classList.toggle('past', scrollY > innerHeight * .8);
+addEventListener('scroll', past, { passive: true }); past();
+// the round WhatsApp button steps aside where the page has its own
+const near = new Set(), fab = document.querySelector('.fab');
+const fo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); fab.classList.toggle('away', near.size > 0); }, { rootMargin: '0px 0px -10% 0px' });
+['pricing', 'subscribe', 'help', 'contact'].forEach(i => fo.observe($(i)));
 
 /* ---------- pricing ---------- */
 const WA = 'https://wa.me/201142112009?text=';
@@ -689,15 +882,13 @@ addEventListener('scroll', journey, {passive:true}); journey();
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
   document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on', x===t));
   const img = $('shotImg'); img.style.opacity = 0;
-  setTimeout(()=>{ img.src = `shots/${t.dataset.img}.png`; $('shotCap').textContent = t.dataset.cap; img.onload = ()=>img.style.opacity = 1; }, 180);
+  setTimeout(()=>{ img.src = `img7/${t.dataset.img}.webp`; img.alt = t.dataset.cap; $('shotCap').textContent = t.dataset.cap; img.onload = ()=>img.style.opacity = 1; }, 180);
 });
 
 /* ---------- reveal + bars ---------- */
 const io = new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-const bo = new IntersectionObserver(es=>es.forEach(e=>{ if (e.isIntersecting){ e.target.querySelectorAll('i[data-w]').forEach(i=>i.style.width = i.dataset.w+'%'); bo.disconnect(); } }), {threshold:.4});
-bo.observe($('bars'));
 </script>
-<script type="module" src="hx3d.js"></script>
+<script type="module" src="hx3d7.js?v=1.0.55"></script>
 </body>
 </html>
