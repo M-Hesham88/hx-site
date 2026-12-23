@@ -160,34 +160,13 @@ h2{font-size:clamp(30px,3.6vw,46px);font-weight:900;line-height:1.25;margin:8px 
 .cur{display:inline-flex;margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px}
 .cur button{font-family:inherit;font-size:14px;font-weight:800;color:var(--mut);background:none;border:0;border-radius:99px;padding:7px 18px;cursor:pointer}
 .cur button.on{background:var(--red);color:#fff}
-.plans{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:40px;align-items:stretch}
-.plan{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 18px 20px;display:flex;flex-direction:column;gap:4px;position:relative;text-align:center}
-.plan h3{font-size:17px;font-weight:800;color:var(--mut)}
-.plan .was{font-size:15px;color:#6f6f80;text-decoration:line-through;text-decoration-color:var(--red);min-height:22px}
-.plan .price{font-size:38px;font-weight:900;line-height:1.15;white-space:nowrap}
-.plan .price small{font-size:16px;font-weight:700;color:var(--mut);margin-inline-start:4px}
-.plan .per{font-size:13px;color:var(--mut);min-height:40px}
-.plan .per b{color:var(--tx)}
-.plan .save{align-self:center;font-size:12px;font-weight:900;color:#06281b;background:var(--mint);border-radius:99px;padding:1px 10px;min-height:20px}
-.plan .save:empty{visibility:hidden}
-.plan ul{list-style:none;color:var(--mut);font-size:13px;margin:12px 0 16px;display:grid;gap:4px;text-align:right}
-.plan ul li::before{content:"✓ ";color:var(--mint);font-weight:900}
-.plan .btn{margin-top:auto;justify-content:center;font-size:14px;padding:11px 10px}
-.plan .tag{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12px;font-weight:900;padding:3px 14px;border-radius:99px}
-.plan.star{border-color:var(--red);background:linear-gradient(180deg,rgba(255,45,70,.16),var(--card) 45%);transform:scale(1.06);box-shadow:0 24px 60px -24px rgba(255,45,70,.6);z-index:2}
-.plan.star .tag{background:var(--red)}
-.plan.gold{border-color:rgba(255,196,77,.55);background:linear-gradient(180deg,rgba(255,196,77,.13),var(--card) 45%)}
-.plan.gold .tag{background:linear-gradient(90deg,#ffc44d,#ff9f2d);color:#1a1205}
-.plan.gold .price{background:linear-gradient(180deg,#ffe29a,#ffb43d);-webkit-background-clip:text;background-clip:text;color:transparent}
-.plan.gold .btn{background:linear-gradient(180deg,#ffc44d,#f39c12);color:#1a1205;border:0}
 .promise{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
 .promise div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:14px;color:var(--mut)}
 .promise b{display:block;color:var(--tx);font-size:15px}
 .usd-note{margin-top:14px;text-align:center;color:var(--mut);font-size:14px;display:none}
 .usd .usd-note{display:block}
-@media (max-width:1100px){.plans{grid-template-columns:repeat(3,1fr)}.plan.star{transform:none}}
 @media (max-width:980px){.promise{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.plan .wa-l{display:none}.plans{grid-template-columns:1fr 1fr}.plan.gold{grid-column:span 2}.promise{grid-template-columns:1fr}}
+@media (max-width:640px){.promise{grid-template-columns:1fr}}
 
 /* faq */
 .faq{max-width:820px;margin:40px auto 0;display:grid;gap:10px}
@@ -217,9 +196,7 @@ h2{font-size:clamp(32px,4vw,54px);letter-spacing:-.5px}
 h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .eyebrow{font-size:13px;letter-spacing:3px}
 .btn-red{background:var(--grad);box-shadow:0 10px 34px -8px rgba(255,45,70,.8)}
-.f,.step,.plan,.stat,.vsbox,.perks div,.sb,.pay,.hc,.lcard,details,.promise div,.shot,.tab,.pad{background:rgba(16,15,22,.58)!important;backdrop-filter:blur(14px) saturate(1.2);border-color:rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 50px -30px rgba(0,0,0,.9)}
-.plan.star{background:linear-gradient(180deg,rgba(255,45,70,.22),rgba(16,15,22,.62) 50%)!important;border-color:rgba(255,45,70,.6)!important}
-.plan.gold{background:linear-gradient(180deg,rgba(255,196,77,.18),rgba(16,15,22,.62) 50%)!important;border-color:rgba(255,196,77,.55)!important}
+.f,.step,.stat,.vsbox,.perks div,.sb,.pay,.hc,.lcard,details,.promise div,.shot,.tab,.pad{background:rgba(16,15,22,.58)!important;backdrop-filter:blur(14px) saturate(1.2);border-color:rgba(255,255,255,.09)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 50px -30px rgba(0,0,0,.9)}
 .f::after{display:none}
 .hero{padding:110px 0 120px}
 .hero .lead{color:#c9c9d6}
@@ -307,14 +284,14 @@ h1 em,.eyebrow{background:var(--grad);-webkit-background-clip:text;background-cl
 
 @media (max-width:980px){
   .hero .wrap{grid-template-columns:1fr}
-  .feat,.plans{grid-template-columns:repeat(2,1fr)}
+  .feat{grid-template-columns:repeat(2,1fr)}
   .steps{grid-template-columns:1fr}
   .screens{grid-template-columns:1fr}.tabs{flex-direction:row;overflow:auto}
   nav ul{display:none}
   .track{grid-template-columns:1fr;gap:8px}.track::before,.track .fill,.track .rose{display:none}
   .stop{opacity:1;padding-top:0;text-align:right;padding-right:44px}.stop .dot{top:4px;right:0;left:auto;transform:none}
 }
-@media (max-width:560px){.feat,.plans{grid-template-columns:1fr}.f.big{grid-column:auto}.pads{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.feat{grid-template-columns:1fr}.f.big{grid-column:auto}.pads{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- v7 ---------- */
@@ -371,6 +348,30 @@ details{padding:8px 20px}details[open]{padding-bottom:18px}
 @media (max-width:980px){.open{grid-template-columns:1fr;padding:26px 20px;gap:26px}}
 @media (max-width:460px){.open ul{grid-template-columns:1fr;gap:16px}}
 
+/* prices: cards in depth, turned by the goal bar under them */
+.deck{position:relative;height:352px;margin-top:26px;perspective:1300px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}.deck:active{cursor:grabbing}
+.pc{position:absolute;left:50%;top:10px;width:270px;height:330px;margin-left:-135px;border-radius:28px;padding:18px 20px;display:flex;flex-direction:column;align-items:center;text-align:center;font:inherit;color:#fff;cursor:pointer;line-height:1.6;background:linear-gradient(170deg,#2a1019,#120d14 60%);border:1px solid rgba(255,255,255,.18);transition:transform .55s cubic-bezier(.2,.9,.25,1),filter .4s,opacity .4s}
+.pc.star{background:linear-gradient(170deg,#ff2d46,#5c0b1c 75%)}.pc.gold{background:linear-gradient(170deg,#e59b1d,#4a2c04 75%)}
+.pc .ptag{min-height:24px;font-size:14px;font-weight:800;color:#ffe9b8}.pc .pn{font-size:26px;font-weight:900}.pc .pp{font-size:56px;font-weight:900;line-height:1.15;white-space:nowrap}.pc .pp small{font-size:.42em;font-weight:800;margin-inline-start:6px}
+.pc .pper{font-size:16px;font-weight:600;margin:2px 0 6px}.pc .pwas{font-size:15px;color:#d9c3c8;text-decoration:line-through}.pc .psave{background:var(--mint);color:#06281b;font-weight:900;font-size:14px;border-radius:99px;padding:0 12px}.pc .pwas:empty,.pc .psave:empty{display:none}
+.pc .pi{margin-top:auto;font-size:15px}.pc .pi span{display:block}
+.pbar{max-width:860px;margin:0 auto;text-align:center;user-select:none;-webkit-user-select:none}
+#pricing{padding-top:64px}#pricing .cur{margin-top:14px}
+.ptrack{position:relative;height:34px;border-radius:99px;margin:20px 0 0;background:#15131b;border:2px solid rgba(255,255,255,.12)}
+.pfill{position:absolute;inset-block:3px;inset-inline-start:3px;border-radius:99px;background:linear-gradient(90deg,var(--red),#ff6a3d 55%,#ff4fa3);box-shadow:0 0 34px -4px var(--red);transition:width .35s cubic-bezier(.2,.9,.3,1)}
+.pknob{position:absolute;top:50%;width:60px;height:60px;border-radius:19px;translate:50% -50%;background:#fff;padding:3px;pointer-events:none;box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 26px rgba(0,0,0,.65),0 0 34px rgba(255,45,70,.75);transition:inset-inline-start .35s cubic-bezier(.2,.9,.3,1),scale .18s}
+.pknob img{width:100%;height:100%;display:block;border-radius:16px}.ptrack:has(input:active) .pknob{scale:1.14}
+.ptrack input{position:absolute;top:-14px;inset-inline:calc(8% - 29px);width:calc(84% + 58px);height:62px;margin:0;opacity:0;cursor:grab}
+.ptrack input::-webkit-slider-thumb{width:58px;height:58px}.ptrack input::-moz-range-thumb{width:58px;height:58px}
+.ptrack:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:6px}
+.pstops{position:relative;height:62px;margin:18px 0 12px}
+.pstops button{position:absolute;top:0;translate:50% 0;min-width:62px;min-height:56px;padding:0;font:inherit;line-height:1.35;white-space:nowrap;color:var(--mut);background:none;border:0;cursor:pointer}
+.pstops b{display:block;font-size:17px;font-weight:800}.pstops span{font-size:15px;font-weight:600}.pstops .on{color:#fff}.pstops .on b{color:var(--gold)}
+.pgo{min-width:min(340px,100%);justify-content:center;font-size:18px}
+@media (max-width:640px){.deck{height:396px}.pc{width:230px;margin-left:-115px;height:380px;padding:26px 16px}.pc .pp{font-size:60px;margin:8px 0}.pstops{margin-top:22px}.pstops button{min-width:54px}.pstops b{font-size:14px}.pstops span{font-size:13px}.pgo{width:100%}}
+@media (min-width:641px) and (max-height:860px){#pricing{padding-top:34px}.deck{height:306px;margin-top:12px}.pc{height:288px;padding:12px 18px}.pc .pn{font-size:22px;line-height:1.4}.pc .pp{font-size:48px}.pc .pi{font-size:14px;line-height:1.5}.ptrack{margin-top:14px}.pstops{margin:16px 0 4px}}
+@media (prefers-reduced-motion:reduce){.pc,.pfill,.pknob{transition:none}}
+
 /* how to pay, right under the prices */
 #pay{margin-top:26px;scroll-margin-top:84px;outline:0}
 .paybox{max-width:860px;margin-inline:auto;padding:26px;border-radius:24px;text-align:center;background:rgba(16,15,22,.78);border:1px solid rgba(255,45,70,.4);backdrop-filter:blur(14px)}
@@ -386,7 +387,6 @@ details{padding:8px 20px}details[open]{padding-bottom:18px}
 .then{margin:18px 0 10px}
 .swap{display:block;margin:12px auto 0;min-height:44px;font:inherit;font-size:14px;font-weight:800;color:var(--mint);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 #pricing:not(.usd) .usd-only,#pricing.usd .egp-only{display:none}
-.plan.sel{outline:2px solid var(--gold);outline-offset:3px}
 @media (max-width:640px){.paybox{padding:20px 14px}.ways{grid-template-columns:1fr}.ways.one{grid-template-columns:minmax(0,1fr)}}
 
 /* what helps during the live */
@@ -704,11 +704,18 @@ dialog a.plain{display:grid;place-items:center}
     <p class="sub">التجربة وكل الباقات فيها <b style="color:var(--tx)">كل المميزات، ومن غير حد أقصى</b>. الفرق في المدة بس.</p>
     <div class="cur" id="cur"><button class="on" data-c="egp">🇪🇬 جنيه مصري</button><button data-c="usd">🌍 دولار</button></div>
   </div>
-  <div class="wrap plans" id="plans"></div>
+  <div class="wrap" id="plans">
+    <div class="deck" id="deck"></div>
+    <div class="pbar">
+      <div class="ptrack"><div class="pfill" id="pfill"></div><div class="pknob" id="pknob"><img src="logo.svg" alt="" draggable="false"></div><input type="range" id="prange" min="0" max="4" step="1" value="3" aria-label="مدة الاشتراك"></div>
+      <div class="pstops" id="pstops"></div>
+      <a class="btn btn-red pgo" id="pgo" href="#pay">اشترك</a>
+    </div>
+  </div>
   <div class="wrap" id="pay" tabindex="-1">
     <div class="paybox">
       <h3>💳 تدفع إزاي؟</h3>
-      <p class="picked" aria-live="polite">الباقة: <b id="pickName"></b> <b id="pickPrice" class="amt"></b><span>لو عايز غيرها، دوس «اشترك» على الباقة اللي فوق.</span></p>
+      <p class="picked" aria-live="polite">الباقة: <b id="pickName"></b> <b id="pickPrice" class="amt"></b><span>لو عايز غيرها، حرّك الشريط اللي فوق.</span></p>
       <div class="ways egp-only">
         <div class="way"><b>📱 فودافون كاش أو إنستاباي</b><div class="val"><code>01010220095</code><button data-copy="01010220095" aria-label="انسخ رقم فودافون كاش">نسخ</button></div><small>حوّل على الرقم ده من أي واحد فيهم.</small></div>
         <div class="way"><b>🏦 عنوان إنستاباي</b><div class="val"><code style="font-size:15px">mhesham.aaib@instapay</code><button data-copy="mhesham.aaib@instapay" aria-label="انسخ عنوان إنستاباي">نسخ</button></div><small>أو حوّل على العنوان ده من تطبيق إنستاباي.</small></div>
@@ -762,7 +769,7 @@ dialog a.plain{display:grid;place-items:center}
     <details class="rv"><summary>ينفع يشتغل من الموبايل بس؟</summary><p>لأ. HX بيتسطّب على كمبيوتر ويندوز 10 أو 11. الموبايل بتستخدمه كلوحة تحكم بـHX Deck.</p></details>
     <details class="rv"><summary>لازم أدخل بحساب تيك توك؟</summary><p>للأليرتات لأ، اسم حسابك كفاية. الدخول محتاجه عشان الكتم والحظر يتنفّذوا على تيك توك، وعشان ستيكراتك تظهر.</p></details>
     <details class="rv"><summary>فيه حاجة مقفولة في الفترة التجريبية؟</summary><p>لأ. كل المميزات شغّالة، ومفيش حد لعدد الأليرتات ولا الستيكرات ولا التكبيس. بعد الـ10 أيام بتختار باقة وتكمّل بنفس إعداداتك.</p></details>
-    <details class="rv"><summary>أدفع إزاي لو أنا برّه مصر؟</summary><p>اختار «دولار» فوق <a href="#pricing">الأسعار</a>، ودوس «اشترك» على الباقة. هيظهرلك زرار واتساب، قولّنا بلدك ونبعتلك طريقة دفع تناسبك.</p></details>
+    <details class="rv"><summary>أدفع إزاي لو أنا برّه مصر؟</summary><p>اختار «دولار» فوق <a href="#pricing">الأسعار</a>، واختار باقتك. هيظهرلك زرار واتساب، قولّنا بلدك ونبعتلك طريقة دفع تناسبك.</p></details>
     <details class="rv"><summary>لو غيّرت جهازي، الترخيص يروح؟</summary><p>كلّمنا على <a href="https://wa.me/201142112009?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%BA%D9%8A%D9%91%D8%B1%D8%AA%20%D8%AC%D9%87%D8%A7%D8%B2%D9%8A%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%86%D9%82%D9%84%20%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%20HX" target="_blank" rel="noopener" style="color:var(--mint);font-weight:700">واتساب</a> ونفعّلهولك على الجهاز الجديد.</p></details>
   </div>
 </section>
@@ -878,36 +885,55 @@ const fo = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? n
 /* ---------- pricing ---------- */
 const WA = 'https://wa.me/201142112009?text=';
 const PLANS = [
-  { id:'month', name:'شهر',    m:1,  egp:200,  usd:5,   cls:'',     items:['كل المميزات','كل التحديثات طول الشهر'] },
-  { id:'q',     name:'3 شهور', m:3,  egp:500,  usd:12,  cls:'',     items:['كل المميزات','كل التحديثات 3 شهور'] },
-  { id:'half',  name:'6 شهور', m:6,  egp:750,  usd:15,  cls:'',     items:['كل المميزات','كل التحديثات 6 شهور'] },
-  { id:'year',  name:'سنة',    m:12, egp:1000, usd:20,  cls:'star', tag:'⭐ الأكتر طلبًا', items:['كل المميزات','كل التحديثات سنة كاملة'] },
-  { id:'life',  name:'دائم',   m:0,  egp:5000, usd:100, cls:'gold', tag:'👑 للمحترفين',   items:['تدفع مرة واحدة بس','كل التحديثات للأبد'] },
+  { id:'month', name:'شهر',    m:1,  egp:200,  usd:5,   cls:'',     up:'كل التحديثات طول الشهر' },
+  { id:'q',     name:'3 شهور', m:3,  egp:500,  usd:12,  cls:'',     up:'كل التحديثات 3 شهور' },
+  { id:'half',  name:'6 شهور', m:6,  egp:750,  usd:15,  cls:'',     up:'كل التحديثات 6 شهور' },
+  { id:'year',  name:'سنة',    m:12, egp:1000, usd:20,  cls:'star', tag:'⭐ الأكتر طلبًا', up:'كل التحديثات سنة كاملة' },
+  { id:'life',  name:'دائم',   m:0,  egp:5000, usd:100, cls:'gold', tag:'👑 للمحترفين',   up:'كل التحديثات للأبد' },
 ];
 const money = (n,c) => c==='egp' ? n.toLocaleString('en-US')+' ج' : '\u0024'+n.toLocaleString('en-US');
-let picked = 'year'; // the most asked-for plan until they press another one
+let picked = 'year', cur = 'egp'; // the most asked-for plan until they pick another one
+const AT = [8,29,50,71,92]; // where each plan sits on the bar, in %
+$('deck').innerHTML = PLANS.map(p=>'<button type="button" class="pc '+p.cls+'" data-pick="'+p.id+'"></button>').join('');
+$('pstops').innerHTML = PLANS.map((p,i)=>'<button type="button" data-pick="'+p.id+'" style="inset-inline-start:'+AT[i]+'%"><b>'+p.name+'</b><span></span></button>').join('');
+const pick = i => { picked = PLANS[Math.max(0, Math.min(PLANS.length-1, i))].id; drawPlans(cur); };
+const pickedAt = () => PLANS.findIndex(x=>x.id===picked);
+document.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>pick(PLANS.findIndex(x=>x.id===b.dataset.pick)));
+$('prange').oninput = e => pick(+e.target.value);
+/* swipe the cards */
+let swipeX = null;
+$('deck').addEventListener('pointerdown', e=>swipeX = e.clientX);
+addEventListener('pointercancel', ()=>swipeX = null);
+addEventListener('pointerup', e=>{
+  if (swipeX===null) return;
+  const d = e.clientX-swipeX; swipeX = null;
+  if (Math.abs(d) < 40) return;
+  pick(pickedAt()+(d>0 ? 1 : -1));
+  const stop = x=>x.stopPropagation(); // the click that ends the swipe must not pick a card too
+  addEventListener('click', stop, true); setTimeout(()=>removeEventListener('click', stop, true), 60);
+});
+addEventListener('resize', ()=>drawPlans(cur));
 function drawPlans(c){
-  const base = PLANS[0][c];
-  $('plans').innerHTML = PLANS.map(p=>{
-    const full = p.m > 1 ? base*p.m : 0;
-    const save = full ? Math.round((1 - p[c]/full)*100) : 0;
-    const big = c==='egp' ? p.egp.toLocaleString('en-US')+'<small>ج</small>' : '\u0024'+p.usd;
-    let per;
-    if (p.id==='month') per = c==='egp' ? 'أقل من <b>7 ج في اليوم</b>' : 'كل حاجة لمدة شهر';
-    else if (p.id==='year') per = c==='egp' ? 'يعني <b>83 ج في الشهر</b><br>أقل من 3 ج في اليوم ☕' : 'يعني <b>'+money(+(p.usd/12).toFixed(2),c)+' في الشهر</b>';
-    else if (p.m) per = 'يعني <b>'+money(c==='egp' ? Math.round(p.egp/p.m) : +(p.usd/p.m).toFixed(2), c)+' في الشهر</b>';
-    else per = '<b>ادفع مرة واحدة</b><br>وارتاح للأبد';
-    const btn = p.cls==='star' ? 'btn-red' : p.cls==='gold' ? '' : 'btn-ghost';
-    return '<div class="plan '+p.cls+(p.id===picked ? ' sel' : '')+'">'+(p.tag ? '<span class="tag">'+p.tag+'</span>' : '')+
-      '<h3>'+p.name+'</h3><div class="was">'+(full ? money(full,c) : '')+'</div>'+
-      '<div class="price">'+big+'</div><div class="per">'+per+'</div><span class="save">'+(save ? 'وفّر '+save+'%' : '')+'</span>'+
-      '<ul>'+p.items.map(i=>'<li>'+i+'</li>').join('')+'</ul>'+
-      '<a class="btn '+btn+'" href="#pay" data-plan="'+p.id+'">اشترك</a></div>';
-  }).join('');
+  cur = c;
+  const base = PLANS[0][c], k = pickedAt(), gap = innerWidth<=640 ? 74 : 172;
+  document.querySelectorAll('#deck .pc').forEach((el,i)=>{
+    const p = PLANS[i], full = p.m > 1 ? base*p.m : 0, d = i-k, far = Math.abs(d);
+    const big = c==='egp' ? p.egp.toLocaleString('en-US')+'<small>ج</small>' : '<span dir="ltr">\u0024'+p.usd+'</span>';
+    const per = p.id==='month' ? (c==='egp' ? 'أقل من 7 ج في اليوم' : 'كل حاجة لمدة شهر') : p.m ? 'يعني <span dir="'+(c==='usd' ? 'ltr' : 'rtl')+'">'+money(c==='egp' ? Math.round(p.egp/p.m) : +(p.usd/p.m).toFixed(2), c)+'</span> في الشهر' : 'ادفع مرة واحدة بس';
+    el.innerHTML = '<span class="ptag">'+(p.tag||'')+'</span><span class="pn">'+p.name+'</span><span class="pp">'+big+'</span><span class="pper">'+per+'</span>'+
+      '<span class="pwas">'+(full ? money(full,c) : '')+'</span><span class="psave">'+(full ? 'وفّر '+Math.round((1 - p[c]/full)*100)+'%' : '')+'</span>'+
+      '<span class="pi"><span>كل المميزات مفتوحة</span><span>'+p.up+'</span></span>';
+    el.style.transform = 'translateX('+(-d*gap)+'px) translateZ('+(-far*150)+'px) rotateY('+(d*24)+'deg)';
+    el.style.zIndex = 9-far; el.style.filter = far ? 'brightness('+(.75-far*.12)+')' : 'none';
+    el.style.opacity = far>2 ? 0 : 1; el.style.pointerEvents = far>2 ? 'none' : ''; el.tabIndex = -1; // the keyboard uses the bar
+  });
+  document.querySelectorAll('#pstops button').forEach((b,i)=>{ b.classList.toggle('on', i===k); b.setAttribute('aria-pressed', i===k); b.lastChild.textContent = money(PLANS[i][c],c); b.lastChild.dir = c==='usd' ? 'ltr' : 'rtl'; });
+  $('pfill').style.width = $('pknob').style.insetInlineStart = AT[k]+'%';
+  $('prange').value = k;
   $('pricing').classList.toggle('usd', c==='usd');
   document.querySelectorAll('#cur button').forEach(x=>x.classList.toggle('on', x.dataset.c===c));
-  document.querySelectorAll('[data-plan]').forEach(a=>a.onclick=()=>{ picked = a.dataset.plan; drawPlans(c); });
   const p = PLANS.find(x=>x.id===picked), price = money(p[c],c);
+  $('pgo').innerHTML = 'اشترك '+p.name+': <span dir="'+(c==='usd' ? 'ltr' : 'rtl')+'">'+price+'</span>'; $('prange').setAttribute('aria-valuetext', p.name+' '+price);
   $('pickName').textContent = p.name; $('pickPrice').textContent = price; $('pickPrice').dir = c==='usd' ? 'ltr' : 'rtl';
   $('payUsdWa').href = WA+encodeURIComponent('أهلًا، أنا برّه مصر وعايز أشترك في HX: باقة '+p.name+' ('+money(p.usd,'usd')+').\nبلدي: \nكود جهازي: ');
   $('payWa').href = WA+encodeURIComponent('أهلًا، دفعت اشتراك HX: باقة '+p.name+' ('+price+').\nكود جهازي: ');
