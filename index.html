@@ -383,7 +383,11 @@ details{padding:8px 20px}details[open]{padding-bottom:18px}
 .way .val{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0c0c11;border:1px solid var(--line);border-radius:12px;padding:8px 12px 8px 8px}
 .way .val code{font-family:inherit;font-weight:800;font-size:18px;direction:ltr;user-select:all;overflow-wrap:anywhere}
 .way .val button{font-family:inherit;font-weight:800;font-size:14px;color:#fff;background:rgba(255,45,70,.2);border:1px solid rgba(255,45,70,.45);border-radius:9px;min-height:44px;min-width:76px;cursor:pointer}
-.payusd{justify-content:center;font-size:19px}
+.payusd{justify-content:center;font-size:20px;min-height:58px}
+.usdway ol{margin:4px 0;padding:0;list-style:none;counter-reset:s;text-align:right;display:grid;gap:10px}
+.usdway li{counter-increment:s;position:relative;padding-inline-start:38px;line-height:1.7}
+.usdway li::before{content:counter(s);position:absolute;inset-inline-start:0;top:1px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:800;background:rgba(255,45,70,.2);border:1px solid rgba(255,45,70,.45)}
+.usdway small{line-height:1.8}
 .then{margin:18px 0 10px}
 .swap{display:block;margin:12px auto 0;min-height:44px;font:inherit;font-size:14px;font-weight:800;color:var(--mint);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 #pricing:not(.usd) .usd-only,#pricing.usd .egp-only{display:none}
@@ -721,11 +725,21 @@ dialog a.plain{display:grid;place-items:center}
         <div class="way"><b>🏦 عنوان إنستاباي</b><div class="val"><code style="font-size:15px">mhesham.aaib@instapay</code><button data-copy="mhesham.aaib@instapay" aria-label="انسخ عنوان إنستاباي">نسخ</button></div><small>أو حوّل على العنوان ده من تطبيق إنستاباي.</small></div>
       </div>
       <div class="ways one usd-only">
-        <div class="way"><b>🌍 من أي بلد برّه مصر</b><a class="btn btn-wa payusd" id="payUsdWa" target="_blank" rel="noopener"><i class="wa-ic" aria-hidden="true"></i> كلّمنا نظبطلك الدفع</a><small>قولّنا بلدك، ونبعتلك طريقة دفع تناسبك. الرسالة جاهزة وفيها الباقة والسعر.</small></div>
+        <div class="way usdway">
+          <b>🌍 فيزا أو ماستركارد أو Apple Pay، من أي بلد</b>
+          <a class="btn btn-red payusd" id="payUsd" href="https://tikalert-eg.com/MH.Gaming" target="_blank" rel="noopener">ادفع <span class="amt" id="payUsdAmt" dir="ltr"></span> دلوقتي</a>
+          <ol>
+            <li>اكتب اسمك، واختار <b>«دولار»</b>. الصفحة بتفتح على الجنيه.</li>
+            <li>اكتب المبلغ <b class="amt" id="payUsdAmt2" dir="ltr"></b> وادفع بالكارت.</li>
+            <li>ابعتلنا صورة الدفع وكود جهازك من الزرار اللي تحت.</li>
+          </ol>
+          <small>الصفحة باسم MH.Gaming، صاحب HX. هي أصلًا صفحة دعم، فهيظهرلك تنبيه بكده قبل الدفع، والمبلغ ما بيرجعش. جرّب HX 10 أيام ببلاش الأول.</small>
+        </div>
       </div>
-      <p class="then egp-only">دفعت؟ ابعت صورة التحويل وكود جهازك، ونبعتلك كود التفعيل.</p>
-      <a class="btn btn-wa egp-only" id="payWa" target="_blank" rel="noopener"><i class="wa-ic" aria-hidden="true"></i> ابعتهم على واتساب</a>
-      <button class="swap egp-only" data-c="usd">🌍 برّه مصر؟ شوف الأسعار بالدولار</button>
+      <p class="then">دفعت؟ ابعت صورة <span class="egp-only">التحويل</span><span class="usd-only">الدفع</span> وكود جهازك، ونبعتلك كود التفعيل.</p>
+      <a class="btn btn-wa" id="payWa" target="_blank" rel="noopener"><i class="wa-ic" aria-hidden="true"></i> ابعتهم على واتساب</a>
+      <button class="swap egp-only" data-c="usd">🌍 برّه مصر؟ ادفع بالدولار من هنا</button>
+      <a class="swap usd-only" id="payUsdWa" target="_blank" rel="noopener">عندك مشكلة في الدفع؟ كلّمنا</a>
       <button class="swap usd-only" data-c="egp">🇪🇬 جوّه مصر؟ شوف الدفع بالجنيه</button>
     </div>
   </div>
@@ -769,7 +783,7 @@ dialog a.plain{display:grid;place-items:center}
     <details class="rv"><summary>ينفع يشتغل من الموبايل بس؟</summary><p>لأ. HX بيتسطّب على كمبيوتر ويندوز 10 أو 11. الموبايل بتستخدمه كلوحة تحكم بـHX Deck.</p></details>
     <details class="rv"><summary>لازم أدخل بحساب تيك توك؟</summary><p>للأليرتات لأ، اسم حسابك كفاية. الدخول محتاجه عشان الكتم والحظر يتنفّذوا على تيك توك، وعشان ستيكراتك تظهر.</p></details>
     <details class="rv"><summary>فيه حاجة مقفولة في الفترة التجريبية؟</summary><p>لأ. كل المميزات شغّالة، ومفيش حد لعدد الأليرتات ولا الستيكرات ولا التكبيس. بعد الـ10 أيام بتختار باقة وتكمّل بنفس إعداداتك.</p></details>
-    <details class="rv"><summary>أدفع إزاي لو أنا برّه مصر؟</summary><p>اختار «دولار» فوق <a href="#pricing">الأسعار</a>، واختار باقتك. هيظهرلك زرار واتساب، قولّنا بلدك ونبعتلك طريقة دفع تناسبك.</p></details>
+    <details class="rv"><summary>أدفع إزاي لو أنا برّه مصر؟</summary><p>اختار «دولار» فوق <a href="#pricing">الأسعار</a>، واختار باقتك. هيظهرلك زرار «ادفع دلوقتي» بالفيزا أو الماستركارد أو Apple Pay، ومعاه الخطوات. <a href="https://tikalert-eg.com/MH.Gaming" target="_blank" rel="noopener">صفحة الدفع</a> باسم MH.Gaming، صاحب HX.</p></details>
     <details class="rv"><summary>لو غيّرت جهازي، الترخيص يروح؟</summary><p>كلّمنا على <a href="https://wa.me/201142112009?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%BA%D9%8A%D9%91%D8%B1%D8%AA%20%D8%AC%D9%87%D8%A7%D8%B2%D9%8A%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%86%D9%82%D9%84%20%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%20HX" target="_blank" rel="noopener" style="color:var(--mint);font-weight:700">واتساب</a> ونفعّلهولك على الجهاز الجديد.</p></details>
   </div>
 </section>
@@ -935,10 +949,11 @@ function drawPlans(c){
   const p = PLANS.find(x=>x.id===picked), price = money(p[c],c);
   $('pgo').innerHTML = 'اشترك '+p.name+': <span dir="'+(c==='usd' ? 'ltr' : 'rtl')+'">'+price+'</span>'; $('prange').setAttribute('aria-valuetext', p.name+' '+price);
   $('pickName').textContent = p.name; $('pickPrice').textContent = price; $('pickPrice').dir = c==='usd' ? 'ltr' : 'rtl';
-  $('payUsdWa').href = WA+encodeURIComponent('أهلًا، أنا برّه مصر وعايز أشترك في HX: باقة '+p.name+' ('+money(p.usd,'usd')+').\nبلدي: \nكود جهازي: ');
+  $('payUsdAmt').textContent = $('payUsdAmt2').textContent = money(p.usd,'usd');
+  $('payUsdWa').href = WA+encodeURIComponent('أهلًا، عندي مشكلة في الدفع بالدولار لاشتراك HX: باقة '+p.name+' ('+money(p.usd,'usd')+').\nبلدي: ');
   $('payWa').href = WA+encodeURIComponent('أهلًا، دفعت اشتراك HX: باقة '+p.name+' ('+price+').\nكود جهازي: ');
 }
-document.querySelectorAll('#cur button, .swap').forEach(b=>b.onclick=()=>drawPlans(b.dataset.c));
+document.querySelectorAll('#cur button, button.swap').forEach(b=>b.onclick=()=>drawPlans(b.dataset.c));
 drawPlans('egp');
 
 /* ---------- layer gallery tabs ---------- */
