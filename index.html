@@ -726,14 +726,14 @@ dialog a.plain{display:grid;place-items:center}
       </div>
       <div class="ways one usd-only">
         <div class="way usdway">
-          <b>🌍 فيزا أو ماستركارد أو Apple Pay، من أي بلد</b>
-          <a class="btn btn-red payusd" id="payUsd" href="https://tikalert-eg.com/MH.Gaming" target="_blank" rel="noopener">ادفع <span class="amt" id="payUsdAmt" dir="ltr"></span> دلوقتي</a>
+          <b>🌍 الدفع عن طريق PayPal</b>
+          <a class="btn btn-red payusd" id="payUsd" href="https://www.paypal.com/paypalme/carpenter200100" target="_blank" rel="noopener">ادفع <span class="amt" id="payUsdAmt" dir="ltr"></span> بـ PayPal</a>
           <ol>
-            <li>اكتب اسمك، واختار <b>«دولار»</b>. الصفحة بتفتح على الجنيه.</li>
-            <li>اكتب المبلغ <b class="amt" id="payUsdAmt2" dir="ltr"></b> وادفع بالكارت.</li>
+            <li>هتفتحلك صفحة PayPal والمبلغ <b class="amt" id="payUsdAmt2" dir="ltr"></b> مكتوب جاهز.</li>
+            <li>دوس <b dir="ltr">Send</b>، وادخل بحسابك على PayPal وادفع.</li>
             <li>ابعتلنا صورة الدفع وكود جهازك من الزرار اللي تحت.</li>
           </ol>
-          <small>الصفحة باسم MH.Gaming، صاحب HX. هي أصلًا صفحة دعم، فهيظهرلك تنبيه بكده قبل الدفع، والمبلغ ما بيرجعش. جرّب HX 10 أيام ببلاش الأول.</small>
+          <small>اتأكد إن مكتوب في الصفحة <b dir="ltr">@carpenter200100</b>، ده حساب صاحب HX. وجرّب HX 10 أيام ببلاش الأول.</small>
         </div>
       </div>
       <p class="then">دفعت؟ ابعت صورة <span class="egp-only">التحويل</span><span class="usd-only">الدفع</span> وكود جهازك، ونبعتلك كود التفعيل.</p>
@@ -783,7 +783,7 @@ dialog a.plain{display:grid;place-items:center}
     <details class="rv"><summary>ينفع يشتغل من الموبايل بس؟</summary><p>لأ. HX بيتسطّب على كمبيوتر ويندوز 10 أو 11. الموبايل بتستخدمه كلوحة تحكم بـHX Deck.</p></details>
     <details class="rv"><summary>لازم أدخل بحساب تيك توك؟</summary><p>للأليرتات لأ، اسم حسابك كفاية. الدخول محتاجه عشان الكتم والحظر يتنفّذوا على تيك توك، وعشان ستيكراتك تظهر.</p></details>
     <details class="rv"><summary>فيه حاجة مقفولة في الفترة التجريبية؟</summary><p>لأ. كل المميزات شغّالة، ومفيش حد لعدد الأليرتات ولا الستيكرات ولا التكبيس. بعد الـ10 أيام بتختار باقة وتكمّل بنفس إعداداتك.</p></details>
-    <details class="rv"><summary>أدفع إزاي لو أنا برّه مصر؟</summary><p>اختار «دولار» فوق <a href="#pricing">الأسعار</a>، واختار باقتك. هيظهرلك زرار «ادفع دلوقتي» بالفيزا أو الماستركارد أو Apple Pay، ومعاه الخطوات. <a href="https://tikalert-eg.com/MH.Gaming" target="_blank" rel="noopener">صفحة الدفع</a> باسم MH.Gaming، صاحب HX.</p></details>
+    <details class="rv"><summary>أدفع إزاي لو أنا برّه مصر؟</summary><p>اختار «دولار» فوق <a href="#pricing">الأسعار</a>، واختار باقتك. هيظهرلك زرار PayPal والمبلغ مكتوب فيه جاهز، ومعاه الخطوات.</p></details>
     <details class="rv"><summary>لو غيّرت جهازي، الترخيص يروح؟</summary><p>كلّمنا على <a href="https://wa.me/201142112009?text=%D8%A3%D9%87%D9%84%D9%8B%D8%A7%D8%8C%20%D8%BA%D9%8A%D9%91%D8%B1%D8%AA%20%D8%AC%D9%87%D8%A7%D8%B2%D9%8A%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D9%86%D9%82%D9%84%20%D8%AA%D8%B1%D8%AE%D9%8A%D8%B5%20HX" target="_blank" rel="noopener" style="color:var(--mint);font-weight:700">واتساب</a> ونفعّلهولك على الجهاز الجديد.</p></details>
   </div>
 </section>
@@ -950,6 +950,7 @@ function drawPlans(c){
   $('pgo').innerHTML = 'اشترك '+p.name+': <span dir="'+(c==='usd' ? 'ltr' : 'rtl')+'">'+price+'</span>'; $('prange').setAttribute('aria-valuetext', p.name+' '+price);
   $('pickName').textContent = p.name; $('pickPrice').textContent = price; $('pickPrice').dir = c==='usd' ? 'ltr' : 'rtl';
   $('payUsdAmt').textContent = $('payUsdAmt2').textContent = money(p.usd,'usd');
+  $('payUsd').href = 'https://www.paypal.com/paypalme/carpenter200100/'+p.usd+'USD'; // PayPal opens with the amount filled in
   $('payUsdWa').href = WA+encodeURIComponent('أهلًا، عندي مشكلة في الدفع بالدولار لاشتراك HX: باقة '+p.name+' ('+money(p.usd,'usd')+').\nبلدي: ');
   $('payWa').href = WA+encodeURIComponent('أهلًا، دفعت اشتراك HX: باقة '+p.name+' ('+price+').\nكود جهازي: ');
 }
